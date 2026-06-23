@@ -4,15 +4,7 @@ import GitHubProvider from "next-auth/providers/github"
 import GoogleProvider from "next-auth/providers/google"
 import { PrismaAdapter } from "@auth/prisma-adapter"
 import { prisma } from "@/lib/db/prisma"
-import bcrypt from "bcryptjs"
-
-async function comparePasswords(plain: string, hash: string): Promise<boolean> {
-  return bcrypt.compare(plain, hash)
-}
-
-async function hashPassword(password: string): Promise<string> {
-  return bcrypt.hash(password, 12)
-}
+import { comparePasswords } from "@/lib/password"
 
 export const authOptions: NextAuthOptions = {
   adapter: PrismaAdapter(prisma),
@@ -65,5 +57,3 @@ export const authOptions: NextAuthOptions = {
     },
   },
 }
-
-export { hashPassword }

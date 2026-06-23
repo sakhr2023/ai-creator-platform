@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server"
 import { prisma } from "@/lib/db/prisma"
-import { hashPassword } from "@/lib/auth"
+import { hashPassword } from "@/lib/password"
 
 export async function POST(req: Request) {
   try {
@@ -22,6 +22,7 @@ export async function POST(req: Request) {
 
     return NextResponse.json({ id: user.id, email: user.email, name: user.name })
   } catch (error) {
-    return NextResponse.json({ error: "Internal server error" }, { status: 500 })
+    console.error("Register error:", error instanceof Error ? error.message : error, error instanceof Error ? error.stack : "")
+    return NextResponse.json({ error: "Internal server error", detail: error instanceof Error ? error.message : String(error) }, { status: 500 })
   }
 }

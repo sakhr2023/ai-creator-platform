@@ -1,0 +1,15 @@
+
+> ai-creator-platform@1.0.0 dev
+> next dev
+
+  ▲ Next.js 14.2.35
+  - Local:        http://localhost:3000
+  - Environments: .env
+
+ ✓ Starting...
+ ✓ Ready in 3.1s
+ ○ Compiling /src/middleware ...
+ ✓ Compiled /src/middleware in 860ms (174 modules)
+ ○ Compiling /auth/login ...
+ ✓ Compiled /auth/login in 1223ms (635 modules)
+ GET /auth/login?callbackUrl=%2F 200 in 1512ms
